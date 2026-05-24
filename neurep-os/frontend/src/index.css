@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    @apply bg-surface-0 text-text-primary font-sans;
+    margin: 0;
+    min-height: 100vh;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-surface-1;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-surface-3 rounded-full;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-surface-1 border border-surface-2 rounded-xl p-4;
+  }
+
+  .btn-primary {
+    @apply bg-accent hover:bg-accent-dim text-white font-medium px-4 py-2 rounded-lg transition-colors text-sm;
+  }
+
+  .btn-ghost {
+    @apply bg-transparent hover:bg-surface-2 text-text-secondary hover:text-text-primary font-medium px-3 py-2 rounded-lg transition-colors text-sm;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .input {
+    @apply bg-surface-2 border border-surface-3 rounded-lg px-3 py-2 text-sm text-text-primary placeholder-muted focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/30 transition-colors;
+  }
+}
+
+.prose-dark {
+  color: theme("colors.text-primary");
+}
+
+.prose-dark h2 {
+  color: white;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.prose-dark ul {
+  padding-left: 1.25rem;
+  list-style-type: disc;
+}
+
+.prose-dark li {
+  color: theme("colors.text-secondary");
+  margin-bottom: 0.35rem;
+  line-height: 1.6;
+}
+
+.prose-dark p {
+  color: theme("colors.text-secondary");
+  margin-bottom: 0.75rem;
+  line-height: 1.65;
+}
+
+.animate-pulse-slow {
+  animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
